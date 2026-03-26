@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  :root {
+    --bg: #F8F7F4;
+    --surface: #FFFFFF;
+    --surface-hover: #FAFAF8;
+    --border: #E8E6E1;
+    --border-light: #F0EEE9;
+    --text-primary: #1A1A1A;
+    --text-secondary: #6B6560;
+    --text-tertiary: #9B9590;
+    --accent: #2D6A4F;
+    --accent-light: #EDF5F0;
+    --accent-mid: #52B788;
+    --overdue: #C1413E;
+    --overdue-bg: #FDF0EF;
+    --overdue-border: #F5D5D3;
+    --due-soon: #D4850F;
+    --due-soon-bg: #FEF6EC;
+    --due-soon-border: #F5DEB2;
+    --on-track: #2D6A4F;
+    --on-track-bg: #EDF5F0;
+    --progress-track: #EDEBE7;
+    --progress-fill: #2D6A4F;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.08);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-display: 'Fraunces', Georgia, serif;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Widget Container ── */
+  .lms-widget {
+    max-width: 780px;
+    margin: 0 auto;
+    animation: fadeUp 0.5s ease-out;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Header ── */
+  .widget-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .widget-header h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.65rem;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+
+  .widget-header h1 span {
+    color: var(--accent);
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 20px;
+  }
+
+  .stat {
+    text-align: right;
+  }
+
+  .stat-value {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 3px;
+  }
+
+  /* ── Tabs ── */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 4px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tab {
+    flex: 1;
+    padding: 10px 14px;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .tab:hover {
+    color: var(--text-primary);
+    background: var(--bg);
+  }
+
+  .tab.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tab .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    margin-left: 6px;
+    background: var(--border);
+    color: var(--text-secondary);
+    vertical-align: middle;
+  }
+
+  .tab.active .badge {
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+  }
+
+  /* ── Course List ── */
+  .course-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* ── Course Card ── */
+  .course-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .course-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: transparent;
+    transition: background 0.2s ease;
+  }
+
+  .course-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .course-card:hover::before {
+    background: var(--accent);
+  }
+
+  .course-card.overdue::before { background: var(--overdue); }
+  .course-card.due-soon::before { background: var(--due-soon); }
+
+  .course-card:active {
+    transform: translateY(0);
+  }
+
+  /* Thumbnail */
+  .course-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    background: var(--bg);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    overflow: hidden;
+  }
+
+  .course-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .thumb-initial {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.15rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* Course Info */
+  .course-info {
+    min-width: 0;
+  }
+
+  .course-title {
+    font-weight: 600;
+    font-size: 0.88rem;
+    line-height: 1.35;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .course-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .urgency-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .urgency-badge.overdue {
+    background: var(--overdue-bg);
+    color: var(--overdue);
+    border: 1px solid var(--overdue-border);
+  }
+
+  .urgency-badge.due-soon {
+    background: var(--due-soon-bg);
+    color: var(--due-soon);
+    border: 1px solid var(--due-soon-border);
+  }
+
+  .urgency-badge.on-track {
+    background: var(--on-track-bg);
+    color: var(--on-track);
+    border: 1px solid #C2DDD0;
+  }
+
+  .urgency-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .due-date {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+  }
+
+  /* Progress column */
+  .course-progress {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    min-width: 90px;
+  }
+
+  .progress-pct {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .progress-bar {
+    width: 90px;
+    height: 5px;
+    background: var(--progress-track);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--progress-fill);
+    border-radius: 3px;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .course-card.overdue .progress-fill { background: var(--overdue); }
+  .course-card.due-soon .progress-fill { background: var(--due-soon); }
+
+  .cta-arrow {
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    transition: all 0.2s ease;
+  }
+
+  .course-card:hover .cta-arrow {
+    color: var(--accent);
+    transform: translateX(2px);
+  }
+
+  /* ── Empty state ── */
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text-tertiary);
+  }
+
+  .empty-state svg {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    opacity: 0.35;
+  }
+
+  .empty-state p {
+    font-size: 0.88rem;
+  }
+
+  /* ── Footer ── */
+  .widget-footer {
+    text-align: center;
+    margin-top: 24px;
+  }
+
+  .view-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 24px;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid #C2DDD0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .view-all-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    body { padding: 16px; }
+
+    .widget-header h1 { font-size: 1.35rem; }
+
+    .header-stats { gap: 14px; }
+
+    .course-card {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .course-progress {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      min-width: unset;
+    }
+
+    .progress-bar { flex: 1; max-width: 200px; }
+
+    .cta-arrow { display: none; }
+
+    .tabs { overflow-x: auto; }
+
+    .tab { font-size: 0.76rem; padding: 9px 10px; white-space: nowrap; }
+  }
+
+  @media (max-width: 380px) {
+    .header-stats { display: none; }
+    .course-meta { gap: 8px; }
+  }
+
+  /* ── Staggered animation ── */
+  .course-card {
+    opacity: 0;
+    animation: cardIn 0.4s ease-out forwards;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── 360Learning branding link ── */
+  .powered-by {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 0.68rem;
+    color: var(--text-tertiary);
+  }
+
+  .powered-by a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .powered-by a:hover {
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<div class="lms-widget" id="lmsWidget">
+  <!-- Header -->
+  <div class="widget-header">
+    <h1>My <span>Learning</span></h1>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs" role="tablist">
+    <button class="tab active" role="tab" data-tab="all">All<span class="badge" id="badgeAll">0</span></button>
+    <button class="tab" role="tab" data-tab="overdue">Overdue<span class="badge" id="badgeOverdue">0</span></button>
+    <button class="tab" role="tab" data-tab="in-progress">In Progress<span class="badge" id="badgeInProgress">0</span></button>
+    <button class="tab" role="tab" data-tab="completed">Completed<span class="badge" id="badgeCompleted">0</span></button>
+  </div>
+
+  <!-- Course List -->
+  <div class="course-list" id="courseList"></div>
+
+  <!-- Footer -->
+  <div class="widget-footer">
+    <a href="https://app.360learning.com" target="_blank" rel="noopener" class="view-all-btn">
+      Open 360Learning
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+    </a>
+  </div>
+
+  <div class="powered-by">
+    Powered by <a href="https://360learning.com" target="_blank" rel="noopener">360Learning</a>
+  </div>
+</div>
+
+<script>
+// ─── Configuration ───────────────────────────────────────────
+const CONFIG = {
+  // Replace with your actual 360Learning base URL
+  lmsBaseUrl: 'https://app.360learning.com',
+
+  // Replace with your API endpoint (360Learning or proxy)
+  // apiEndpoint: 'https://app.360learning.com/api/v1/...',
+
+  // Course link pattern — {id} will be replaced with the course ID
+  courseLinkPattern: 'https://app.360learning.com/course/play/{id}',
+};
+
+// ─── Sample Data (Replace with API fetch) ────────────────────
+// This mock data simulates what a real 360Learning API would return.
+// To integrate, replace `getMockCourses()` with a real fetch call.
+function getMockCourses() {
+  const today = new Date();
+  const day = (offset) => {
+    const d = new Date(today);
+    d.setDate(d.getDate() + offset);
+    return d.toISOString();
+  };
+
+  return [
+    {
+      id: 'c-001',
+      title: 'Data Privacy & GDPR Essentials',
+      thumbnail: null,
+      icon: null,
+      dueDate: day(-3),
+      progress: 40,
+      status: 'in-progress',
+    },
+    {
+      id: 'c-002',
+      title: 'Effective Internal Communications Strategy',
+      thumbnail: null,
+      icon: null,
+      dueDate: day(2),
+      progress: 72,
+      status: 'in-progress',
+    },
+    {
+      id: 'c-003',
+      title: 'New Hire Onboarding: Company Culture & Values',
+      thumbnail: null,
+      icon: null,
+      dueDate: day(0),
+      progress: 15,
+      status: 'in-progress',
+    },
+    {
+      id: 'c-004',
+      title: 'Cybersecurity Awareness 2026',
+      thumbnail: null,
+      icon: null,
+      dueDate: day(14),
+      progress: 0,
+      status: 'assigned',
+    },
+    {
+      id: 'c-005',
+      title: 'Workplace Harassment Prevention',
+      thumbnail: null,
+      icon: null,
+      dueDate: day(-7),
+      progress: 100,
+      status: 'completed',
+    },
+    {
+      id: 'c-006',
+      title: 'Advanced Presentation Skills for SEs',
+      thumbnail: null,
+      icon: null,
+      dueDate: day(5),
+      progress: 55,
+      status: 'in-progress',
+    },
+    {
+      id: 'c-007',
+      title: 'Q1 Product Updates & Feature Deep-Dive',
+      thumbnail: null,
+      icon: null,
+      dueDate: day(-1),
+      progress: 88,
+      status: 'in-progress',
+    },
+    {
+      id: 'c-008',
+      title: 'Inclusive Leadership Fundamentals',
+      thumbnail: null,
+      icon: null,
+      dueDate: day(21),
+      progress: 100,
+      status: 'completed',
+    },
+  ];
+}
+
+// ─── Urgency Logic ───────────────────────────────────────────
+function getUrgency(course) {
+  if (course.progress === 100) return { label: 'Completed', class: 'on-track' };
+
+  const now = new Date();
+  const due = new Date(course.dueDate);
+  const diffDays = Math.ceil((due - now) / (1000 * 60 * 60 * 24));
+
+  if (diffDays < 0) return { label: `${Math.abs(diffDays)}d overdue`, class: 'overdue' };
+  if (diffDays === 0) return { label: 'Due today', class: 'due-soon' };
+  if (diffDays <= 3) return { label: `Due in ${diffDays}d`, class: 'due-soon' };
+  return { label: `${diffDays}d left`, class: 'on-track' };
+}
+
+function formatDate(isoStr) {
+  return new Date(isoStr).toLocaleDateString('en-US', {
+    month: 'short', day: 'numeric'
+  });
+}
+
+function getTabFilter(course) {
+  if (course.progress === 100) return 'completed';
+  const urgency = getUrgency(course);
+  if (urgency.class === 'overdue') return 'overdue';
+  return 'in-progress';
+}
+
+// ─── Render ──────────────────────────────────────────────────
+let allCourses = [];
+let activeTab = 'all';
+
+function renderCourses() {
+  const list = document.getElementById('courseList');
+  let filtered = allCourses;
+
+  if (activeTab !== 'all') {
+    filtered = allCourses.filter(c => getTabFilter(c) === activeTab);
+  }
+
+  // Sort: overdue first, then due-soon, then by date
+  filtered.sort((a, b) => {
+    const urgA = getUrgency(a);
+    const urgB = getUrgency(b);
+    const order = { overdue: 0, 'due-soon': 1, 'on-track': 2 };
+    if (order[urgA.class] !== order[urgB.class]) return order[urgA.class] - order[urgB.class];
+    return new Date(a.dueDate) - new Date(b.dueDate);
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+        <p>No courses here — you're all caught up!</p>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map((course, i) => {
+    const urgency = getUrgency(course);
+    const link = CONFIG.courseLinkPattern.replace('{id}', course.id);
+    const cardClass = urgency.class === 'on-track' && course.progress === 100 ? '' : urgency.class;
+
+    return `
+      <a href="${link}" target="_blank" rel="noopener"
+         class="course-card ${cardClass}"
+         style="animation-delay: ${i * 60}ms"
+         title="Open in 360Learning">
+        <div class="course-info">
+          <div class="course-title">${course.title}</div>
+          <div class="course-meta">
+            <span class="urgency-badge ${urgency.class}">
+              <span class="urgency-dot"></span>
+              ${urgency.label}
+            </span>
+            <span class="due-date">Due ${formatDate(course.dueDate)}</span>
+          </div>
+        </div>
+        <div class="course-progress">
+          <span class="progress-pct">${course.progress}%</span>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:${course.progress}%"></div>
+          </div>
+          <span class="cta-arrow">→</span>
+        </div>
+      </a>`;
+  }).join('');
+}
+
+function updateStats() {
+  const overdue = allCourses.filter(c => getTabFilter(c) === 'overdue').length;
+  const inProgress = allCourses.filter(c => getTabFilter(c) === 'in-progress').length;
+  const completed = allCourses.filter(c => c.progress === 100).length;
+
+  document.getElementById('badgeAll').textContent = allCourses.length;
+  document.getElementById('badgeOverdue').textContent = overdue;
+  document.getElementById('badgeInProgress').textContent = inProgress;
+  document.getElementById('badgeCompleted').textContent = completed;
+}
+
+// ─── Tab Handling ────────────────────────────────────────────
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    activeTab = tab.dataset.tab;
+    renderCourses();
+  });
+});
+
+// ─── Init ────────────────────────────────────────────────────
+// Replace this with your real API call:
+//
+// async function fetchCourses() {
+//   const res = await fetch(CONFIG.apiEndpoint, {
+//     headers: { 'Authorization': 'Bearer YOUR_TOKEN' }
+//   });
+//   allCourses = await res.json();
+//   updateStats();
+//   renderCourses();
+// }
+//
+// fetchCourses();
+
+allCourses = getMockCourses();
+updateStats();
+renderCourses();
+</script>
+</body>
+</html>
